@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алгоритмизация | Вариант ИН10601 (Python)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Fira+Code:wght@400;600&family=Nunito:wght@400;700&display=swap');
+
+        :root {
+            --navy: #0F1A2E;
+            --purple: #3C2E54;
+            --steel: #5D6C83;
+            --graphite: #1C1C1C;
+            --white: #FFFFFF;
+            --bg-grid: #f4f4f4;
+            --success: #4CAF50;
+            --error: #F44336;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--white);
+            background-image: 
+                linear-gradient(var(--bg-grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--graphite);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            border: 3px solid var(--navy);
+            border-radius: 2px;
+            box-shadow: 10px 10px 0px var(--steel);
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 40px;
+        }
+
+        /* Hand-drawn inner border */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 2px dashed var(--purple);
+            pointer-events: none;
+            opacity: 0.6;
+            border-radius: 4px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            border-bottom: 3px solid var(--navy);
+            background: rgba(15, 26, 46, 0.03);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 2.8rem;
+            color: var(--navy);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-family: 'Patrick Hand', cursive;
+            color: var(--purple);
+            font-size: 1.8rem;
+            margin: 10px 0 0;
+            font-weight: normal;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            font-weight: bold;
+            color: var(--steel);
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.4rem;
+            flex-wrap: wrap;
+        }
+
+        .instruction-box {
+            background: #fff;
+            border: 2px solid var(--steel);
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            padding: 20px;
+            margin: 25px;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+        
+        .instruction-box::after {
+            content: "🐍";
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            font-size: 2.5rem;
+            background: var(--white);
+            padding: 0 5px;
+            transform: rotate(10deg);
+        }
+
+        .question-card {
+            margin: 30px 25px;
+            padding: 25px;
+            border-left: 5px solid var(--purple);
+            background: rgba(255,255,255,0.95);
+            transition: transform 0.2s;
+            position: relative;
+            z-index: 1;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .question-card:hover {
+            transform: translateX(3px);
+            background: #fff;
+        }
+
+        .q-number {
+            font-family: 'Patrick Hand', cursive;
+            font-weight: bold;
+            color: var(--navy);
+            font-size: 1.6rem;
+            display: inline-block;
+            background: var(--steel);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50% 40% 60% 30% / 40% 50% 60% 50%;
+            margin-right: 15px;
+            vertical-align: middle;
+            transform: rotate(-2deg);
+        }
+
+        .q-text {
+            font-size: 1.15rem;
+            display: inline;
+            vertical-align: middle;
+            font-weight: 600;
+        }
+
+        .code-container {
+            margin: 15px 0;
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            border: 2px solid var(--steel);
+            border-radius: 8px;
+            padding: 15px;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block::before {
+            content: "Python";
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: var(--navy);
+            color: white;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.9rem;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        pre {
+            margin: 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: var(--graphite);
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .answer-input-group {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.3rem;
+            color: var(--purple);
+        }
+
+        .answer-input-group input {
+            border: none;
+            border-bottom: 3px solid var(--navy);
+            background: transparent;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.3rem;
+            width: 150px;
+            margin-left: 15px;
+            color: var(--graphite);
+            outline: none;
+            padding: 5px;
+            transition: border-color 0.3s;
+        }
+
+        .answer-input-group input:focus {
+            border-bottom-color: var(--purple);
+            background: rgba(60, 46, 84, 0.05);
+        }
+        
+        .answer-input-group input.correct {
+            border-bottom-color: var(--success);
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .answer-input-group input.wrong {
+            border-bottom-color: var(--error);
+            color: var(--error);
+            background: rgba(244, 67, 54, 0.1);
+        }
+
+        .check-btn-container {
+            text-align: center;
+            margin: 50px 0 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .check-btn {
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 15px 50px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.8rem;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            cursor: pointer;
+            box-shadow: 6px 6px 0px var(--steel);
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .check-btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px var(--steel);
+            background: var(--purple);
+        }
+
+        .check-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px var(--steel);
+        }
+
+        #result-area {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: rgba(15, 26, 46, 0.05);
+            border: 3px dashed var(--purple);
+            margin: 20px 25px;
+            border-radius: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        #score-display {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .feedback-text {
+            font-size: 1.2rem;
+            color: var(--graphite);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Doodle decorations */
+        .doodle-circle {
+            position: absolute;
+            border: 2px solid var(--steel);
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Decorative doodles -->
+    <div class="doodle-circle" style="width: 100px; height: 100px; top: -20px; right: -20px;"></div>
+    <div class="doodle-circle" style="width: 60px; height: 60px; bottom: 100px; left: -30px; border-style: dashed;"></div>
+
+    <header>
+        <h1>Алгоритмизация</h1>
+        <h2>Диагностическая работа 11 класс</h2>
+        <div class="meta-info">
+            <span>Вариант: ИН10601</span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        <strong>Инструкция:</strong> Работа включает 6 заданий части 1. 
+        Введите ответ в поле ввода (число или последовательность букв).
+        <br><em>Задание 7 (написание программы) в данный интерактивный тест не включено.</em>
+    </div>
+
+    <!-- Question 1 -->
+    <div class="question-card" data-q="1" data-type="text" data-correct="МАВТ">
+        <span class="q-number">1</span>
+        <span class="q-text">
+            В приведённом ниже фрагменте алгоритма, записанном на алгоритмическом языке,
+            переменные a, b, c имеют тип «строка», а переменные i, k – тип «целое». Значения типа
+            «строка» записываются в одинарных кавычках, например, a:= 'ДОМ'.<br>
+            Используются следующие функции:<br>
+            Длина(a) – возвращает значение целого типа – количество символов в строке a.<br>
+            Извлечь(a, i) – возвращает значение типа «строка» – i-ый символ в строке a. Символы
+            в строке нумеруются слева направо, начиная с единицы.<br>
+            Склеить(a, b) – возвращает значение типа «строка», в котором записаны слева направо
+            сначала все символы строки a, а затем все символы строки b.<br><br>
+            Фрагмент алгоритма:<br>
+            k:= 3<br>
+            i:= 1<br>
+            b:= 'М'<br>
+            нц пока i<=Длина(a)<br>
+            &nbsp;&nbsp;c:= Извлечь(a, i)<br>
+            &nbsp;&nbsp;b:= Склеить(b, c)<br>
+            &nbsp;&nbsp;i:= i+ k<br>
+            кц<br><br>
+            Какое значение будет у переменной b после выполнения вышеприведённого фрагмента
+            алгоритма, если значение переменной a было 'АВТОБУС'?
+        </span>
+        <div class="code-container">
+            <div class="code-block">
+<pre><code>k = 3
+i = 1
+b = 'М'
+while i <= len(a):
+    c = a[i-1]
+    b = b + c
+    i = i + k</code></pre>
+            </div>
+        </div>
+        <div class="answer-input-group">Ответ: <input type="text"></div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question-card" data-q="2" data-type="text" data-correct="14">
+        <span class="q-number">2</span>
+        <span class="q-text">
+            Алгоритм вычисления значения функции F(n), где n – натуральное число, задан
+            следующими соотношениями:<br>
+            F(1)= 1; F(2)= 2;<br>
+            F(n)= n+ F(n − 1), если n> 1 и при этом n – нечётно;<br>
+            F(n)= n+ F(n − 2), если n> 2 и при этом n – чётно.<br>
+            Чему равно значение функции F(6)?<br>
+            В ответе запишите только натуральное число.
+        </span>
+        <div class="answer-input-group">Ответ: <input type="text"></div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question-card" data-q="3" data-type="text" data-correct="384">
+        <span class="q-number">3</span>
+        <span class="q-text">
+            Цепочки символов (строки) создаются по следующему правилу:<br>
+            Первая строка состоит из одного символа – цифры «1». Каждая из последующих цепочек создается следующим действием: в очередную строку дважды записывается предыдущая цепочка цифр (одна за другой, подряд), а в начало приписывается еще одно число – номер строки по порядку (на i-м шаге дописывается число «i»).<br>
+            Ниже приведены первые четыре строки, созданные по этому правилу:<br>
+            (1) 1<br>
+            (2) 211<br>
+            (3) 3211211<br>
+            (4) 432112113211211<br>
+            Чему будет равна сумма всех цифр 7-й строки?
+        </span>
+        <div class="answer-input-group">Ответ: <input type="text"></div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question-card" data-q="4" data-type="text" data-correct="56">
+        <span class="q-number">4</span>
+        <span class="q-text">
+            Значения двумерного массива размера 13×13 задаются с помощью вложенного оператора цикла в представленном фрагменте программы.
+        </span>
+        <div class="code-container">
+            <div class="code-block">
+<pre><code>for n in range(1, 14):
+    for k in range(1, 14):
+        B[n][k] = n + k</code></pre>
+            </div>
+        </div>
+        <span class="q-text">Сколько элементов массива будут иметь нечетные значения, не превышающие 21?</span>
+        <div class="answer-input-group">Ответ: <input type="text"></div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question-card" data-q="5" data-type="text" data-correct="232">
+        <span class="q-number">5</span>
+        <span class="q-text">
+            Какое число будет напечатано в результате выполнения следующего алгоритма?
+        </span>
+        <div class="code-container">
+            <div class="code-block">
+<pre><code>a = -11
+b = 9
+R = F(a)
+for t in range(a, b + 1):
+    if F(t) > R:
+        R = F(t)
+print(R + 31)
+
+def F(x):
+    return abs((x + 1) * (x + 1) - 200)</code></pre>
+            </div>
+        </div>
+        <div class="answer-input-group">Ответ: <input type="text"></div>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="question-card" data-q="6" data-type="text" data-correct="1024">
+        <span class="q-number">6</span>
+        <span class="q-text">
+            Исполнитель Увеличитель234 преобразует число, записанное на экране. У исполнителя три команды, которым присвоены номера:<br>
+            1. Прибавь 2<br>
+            2. Прибавь 3<br>
+            3. Прибавь 4<br>
+            Первая из них увеличивает число на экране на 2, вторая увеличивает это число на 3, а третья – на 4. Программа для исполнителя Увеличитель234 – это последовательность команд.<br>
+            Определите, сколько существует программ, преобразующих число 35 в число 77.<br>
+            Задачу можно решать как с помощью электронной таблицы, так и путем составления программы.
+        </span>
+        <div class="answer-input-group">Ответ: <input type="text"></div>
+    </div>
+
+    <div class="check-btn-container">
+        <button class="check-btn" onclick="checkAnswers()">Показать результаты</button>
+    </div>
+
+    <div id="result-area">
+        <div id="score-display"></div>
+        <div class="feedback-text">Правильные ответы выделены зелёным, ошибки — красным.</div>
+    </div>
+
+</div>
+
+<script>
+    function checkAnswers() {
+        let score = 0;
+        let total = 0;
+        const cards = document.querySelectorAll('.question-card');
+
+        cards.forEach(card => {
+            total++;
+            const type = card.getAttribute('data-type');
+            const correctVal = card.getAttribute('data-correct').trim().toUpperCase();
+            const input = card.querySelector('input');
+            
+            input.classList.remove('correct', 'wrong');
+
+            const userVal = input.value.trim().toUpperCase();
+
+            if (userVal === correctVal) {
+                score++;
+                input.classList.add('correct');
+            } else {
+                input.classList.add('wrong');
+            }
+        });
+
+        const percent = Math.round((score / total) * 100);
+        const resultArea = document.getElementById('result-area');
+        const scoreDisplay = document.getElementById('score-display');
+        
+        resultArea.style.display = 'block';
+        scoreDisplay.innerHTML = `Ваш результат: ${score} из ${total} (${percent}%)`;
+        
+        resultArea.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
